@@ -1,3 +1,6 @@
+.idea
+.vscode
+
 /build
 /venv
 /dist
