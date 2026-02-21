@@ -1,3 +1,4 @@
+import asyncio
 from functools import wraps
 from .utils import show_results, record_stats, get_profile_file_path
 
@@ -19,12 +20,20 @@ class profile:
         self.verbose = verbose
 
     def __call__(self, func):
-        @wraps(func)
-        def profiled_func(*args, **kwargs):
-            self.profiler = record_stats()
-            result = func(*args, **kwargs)
-            self._dump_stats_and_analyze()
-            return result
+        if asyncio.iscoroutinefunction(func):
+            @wraps(func)
+            async def profiled_func(*args, **kwargs):
+                self.profiler = record_stats()
+                result = await func(*args, **kwargs)
+                self._dump_stats_and_analyze()
+                return result
+        else:
+            @wraps(func)
+            def profiled_func(*args, **kwargs):
+                self.profiler = record_stats()
+                result = func(*args, **kwargs)
+                self._dump_stats_and_analyze()
+                return result
 
         return profiled_func
 
