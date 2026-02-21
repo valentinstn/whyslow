@@ -3,7 +3,7 @@ import os
 from subprocess import call
 from .utils import show_results, get_profile_file_path
 
-if len(sys.argv) != 2:
+if len(sys.argv) < 2:
     raise AssertionError('No file name provided to be executed')
 
 profile_file = get_profile_file_path()
